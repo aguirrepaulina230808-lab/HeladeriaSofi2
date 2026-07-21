@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heladería Sofi</title>
+  <style>
+    /* --- Estilos generales --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fff5d6, #ffe9ec, #d6fff5);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #444;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: #a8e6cf;
+      border-bottom: 4px solid #ffd3b6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      color: #ff6f61;
+      text-shadow: 2px 2px 5px #fff;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .menu button {
+      background: linear-gradient(135deg, #ffb6b9, #fad0c4);
+      border: none;
+      padding: 25px 0;
+      border-radius: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .menu button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ff6f61, #ffb6b9);
+    }
+
+    /* --- Secciones ocultas --- */
+    section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    section.active {
+      display: flex;
+    }
+
+    .volver {
+      background-color: #a8e6cf;
+      color: #333;
+      font-weight: bold;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .volver:hover {
+      background-color: #81d4a3;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      color: #ff6f61;
+      font-size: 1.4em;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      padding: 0 15px 15px;
+      font-size: 1em;
+      color: #666;
+    }
+
+    /* --- Sección de contacto --- */
+    .info {
+      background-color: #eaffea;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+      text-align: left;
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .info strong {
+      color: #ff6f61;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      background-color: #ffd3b6;
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+      color: #333;
+      border-top: 3px solid #a8e6cf;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍓Heladería Sofi 🍍</h1>
+  </header>
+
+  <main>
+    <!-- Menú principal -->
+    <div class="menu" id="menuPrincipal">
+      <button onclick="mostrarSeccion('helados')">🍦 Helados Caseros</button>
+      <button onclick="mostrarSeccion('jugos')">🥤 Jugos & Granizados</button>
+      <button onclick="mostrarSeccion('ensaladas')">🍓 Ensaladas & Malteadas</button>
+      <button onclick="mostrarSeccion('contacto')">📞 Contacto</button>
+    </div>
+
+    <!-- Sección: Helados -->
+    <section id="helados">
+      <h2>🍦 Nuestros Helados Caseros</h2>
+      <div class="productos">
+        <div class="card">
+          <img src="coco.jpg" alt="Helado de coco">
+          <h3>Coco</h3>
+          <p>Dulce Natural</p>
+        </div>
+        <div class="card">
+          <img src="helado mora.jpg" alt="Helado de Combinado">
+          <h3>Combinado</h3>
+          <p>Suave y deliciosa mezcla natura </p>
+        </div>
+        <div class="card">
+          <img src="queso con bocadillo.jpg" alt="Helado de Queso con Bocadillo">
+          <h3>Queso Con Bocadillo</h3>
+          <p>La combinacion perfecta entre salado y dulce</p>
+        </div>
+        <div class="card">
+          <img src="helado combinado.jpg" alt="Helado de mora">
+          <h3>Mora</h3>
+          <p>Acido que Enamora</p>
+        </div>
+        <div class="card">
+          <img src="vainilla.jpg" alt="Helado de Vainilla">
+          <h3>Vainilla</h3>
+          <p>Mangar de Felicidad </p>
+        </div>
+        <div class="card">
+          <img src="maracuya.jpg" alt="Helado de Maracuya">
+          <h3>Maracuya</h3>
+          <p>Vitamina Acida</p>
+        </div>
+        <div class="card">
+          <img src="salpicon.jpg" alt="Helado de Salpicon">
+          <h3>Salpicon</h3>
+          <p>Dulce, Acido y Divertido</p>
+        </div>
+        <div class="card">
+          <img src="mango biche.jpg" alt="Helado de mangobiche">
+          <h3>Mangobiche</h3>
+          <p>Acida Divercion</p>
+        </div>
+       <div class="card">
+          <img src="helado fresa.jpg" alt="Helado de fresa">
+          <h3>Fresa</h3>
+          <p>Dulce en grande </p>
+        </div> 
+      </div>
+      <button class="volver" onclick="volverMenu()">⬅ Volver al menú</button>
+    </section>
+
+    <!-- Sección: Jugos -->
+    <section id="jugos">
+      <h2>🥤 Jugos Naturales & Granizados</h2>
+      <div class="productos">
+        <div class="card">
+          <img src="mora-jugo.jpg" alt="Jugo de mango">
+          <h3>Mora</h3>
+          <p>Dulce y 100% natural</p>
+        </div>
+        <div class="card">
+          <img src="maracuya-jugo.jpg" alt="Jugo de fresa">
+          <h3>Maracuya</h3>
+          <p>Refrescante y con auténtico</p>
+        </div>
+        <div class="card">
+          <img src="guanabana.jpg" alt="Jugo de fresa">
+          <h3>Guanabana</h3>
+          <p>Cremoso y delicioso</p>
+        </div>
+        <div class="card">
+          <img src="lulo-jugo.jpg" alt="Jugo de fresa">
+          <h3>Lulo</h3>
+          <p>Refrescante y con auténtico sabor frutal</p>
+        </div>
+      </div>
+      <button class="volver" onclick="volverMenu()">⬅ Volver al menú</button>
+    </section>
+
+    <!-- Sección: Ensaladas -->
+    <section id="ensaladas">
+      <h2>🍓 Ensaladas de Frutas & Malteadas</h2>
+      <div class="productos">
+        <div class="card">
+          <img src="ensalada-de-frutas.webp" alt="Ensalada tropical">
+          <h3>Enasalada Tradicional</h3>
+          <p>Con Papaya, Banano, Fresa, Melon, Queso y crema de leche</p>
+        </div>
+         <div class="card">
+          <img src="malteada-de-vainilla-y-caramelo.webp" alt="Ensalada tropical">
+          <h3>Malteada de Vainilla y Chocolate</h3>
+          <p>Helado de bola, Leche, Lecherita y decoracion</p>
+        </div>
+      </div>
+      <button class="volver" onclick="volverMenu()">⬅ Volver al menú</button>
+    </section>
+
+    <!-- Sección: Contacto -->
+    <section id="contacto">
+      <h2>📞 Contáctanos</h2>
+      <div class="info">
+        <p><strong>📍 Ubicacion Del Reino Del Sabor:</strong> Parque Principal LOCAL Nº09 Tocaima, Cundinamarca</p>
+        <p><strong>📞 Linea De Los Sabores Divertidos:</strong> <br>
+          +57 32O 4311336</p>
+        <p><strong>🕓 Horario:</strong> Lunes a Viernes,09:30AM - 07:00 PM
+          Sabado & Domingo, 09:30AM - 10:00 PM</p>
+      </div>
+      <button class="volver" onclick="volverMenu()">⬅ Volver al menú</button>
+    </section>
+  </main>
+  <footer
+<H3><P>Heladería Sofi: 50 años de tradición y sabor
+<br>
+Desde su apertura hace 50 años, Heladería Sofi ha sido sinónimo de helados artesanales de calidad. A lo largo de estas cinco décadas, hemos perfeccionado nuestras recetas y adaptado nuestras propuestas para seguir ofreciendo el mejor sabor. ¡Descubre la esencia de nuestros helados y acompáñanos en este viaje de sabor</H3>
+  </footer>
+  <footer>
+   2025 Heladería Sofi · Tocaima, Cundinamarca
+  </footer>
+
+  <script>
+    function mostrarSeccion(id) {
+      document.getElementById("menuPrincipal").style.display = "none";
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function volverMenu() {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("menuPrincipal").style.display = "grid";
+    }
+  </script>
+</body>
+</html>
